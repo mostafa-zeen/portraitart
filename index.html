@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PortraitArt local photo-to-art experience running on XAMPP.">
+  <title>PortraitArt: Turn your photos into beautiful art!</title>
+  <link rel="icon" type="image/svg+xml" href="/portraitart/vite.svg">
+  <link rel="stylesheet" href="/portraitart/assets/portraitart-local.css?v=20260723-saveux">
+</head>
+<body>
+  <div class="privacy-strip">
+    <span>Built locally on XAMPP.</span><span class="local-badge">No cloud upload</span>
+    <a href="#privacy">Privacy first</a>
+    <span>2,700,000+ art pictures created.</span>
+    <span>Trusted by 56,000+ customers.</span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="PortraitArt home">
+      <span class="brand-mark">P</span>
+      <span>PortraitArt</span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#styles">Art styles</a>
+      <a href="#examples">Examples</a>
+      <a href="#start">Start</a>
+      <a href="#saved">Saved</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <select aria-label="Language">
+        <option>English</option>
+        <option>Español</option>
+        <option>Français</option>
+        <option>Deutsch</option>
+        <option>العربية</option>
+      </select>
+      <button class="ghost-button local-only-button" type="button" disabled title="Local XAMPP demo: no sign-in required">Local only</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="style-ribbon" id="styles" aria-label="Explore art styles">
+      <div class="ribbon-header">
+        <strong>Explore all 80+ art styles</strong>
+        <a href="#examples">Overview</a>
+      </div>
+      <div class="tabs" role="list">
+        <button class="active" type="button">Popular</button>
+        <button type="button">Cartoon</button>
+        <button type="button">Illustration</button>
+        <button type="button">Line Style</button>
+        <button type="button">Sketch</button>
+        <button type="button">Watercolor</button>
+        <button type="button">Painting</button>
+        <button type="button">Cultural</button>
+        <button type="button">Sculpture</button>
+      </div>
+      <div class="style-cloud" aria-label="Popular styles">
+        <a href="#start">Bold Line Illustration</a>
+        <a href="#start">Coloring Page</a>
+        <a href="#start">Cartoon Illustration</a>
+        <a href="#start">Watercolor Illustration</a>
+        <a href="#start">Warm Illustration</a>
+        <a href="#start">Oil Painting</a>
+        <a href="#start">Ink Sketch</a>
+        <a href="#start">Caricature Painting</a>
+        <a href="#start">Studio Ghibli</a>
+        <a href="#start">Warli</a>
+        <a href="#start">Marble Sculpture</a>
+        <a href="#start">Amigurumi Doll</a>
+      </div>
+    </section>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="award-row">
+          <span class="app-icon">PA</span>
+          <span>#1 Photo to Art App</span>
+          <span class="stars" aria-label="Five stars">★★★★★</span>
+        </div>
+        <h1>Turn Your Photos into Beautiful Art!</h1>
+        <p class="feature-line">80+ art styles&nbsp;&nbsp; Premium quality&nbsp;&nbsp; High resolution&nbsp;&nbsp; Fast and easy</p>
+        <p class="intro">Transform favorite portraits, family photos, pets, homes, and landscapes into polished artwork using a private local workflow.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#start">Try it yourself</a>
+          <a class="secondary-button" href="#examples">Browse styles</a>
+        </div>
+        <p class="privacy-note">Your local test page keeps image processing inside this browser.</p>
+      </div>
+      <div class="hero-board" aria-label="Art transformation preview">
+        <article class="preview-card oil">
+          <img src="/portraitart/sample_portrait.jpg" alt="Portrait art sample">
+          <span>Oil Painting</span>
+        </article>
+        <article class="preview-card sketch">
+          <img src="/portraitart/sample_portrait.jpg" alt="Sketch sample">
+          <span>Ink Sketch</span>
+        </article>
+        <article class="preview-card watercolor">
+          <img src="/portraitart/sample_portrait.jpg" alt="Watercolor sample">
+          <span>Watercolor</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="examples" id="examples">
+      <div class="section-heading">
+        <h2>Explore 80+ Art Styles</h2>
+        <p>Preview popular looks and start with the one closest to your project.</p>
+      </div>
+      <div class="example-grid" id="exampleGrid"></div>
+    </section>
+
+    <section class="start-panel" id="start">
+      <div class="section-heading compact">
+        <h2>Type your email to continue.</h2>
+        <p>For this local version, the email is only used to show the same start flow.</p>
+      </div>
+      <form class="start-form" id="startForm">
+        <label for="email">Email notification</label>
+        <div class="form-row">
+          <input id="email" name="email" type="email" placeholder="you@example.org" autocomplete="email">
+          <button class="primary-button" type="submit">Start</button>
+        </div>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+      <div class="uploader">
+        <label class="upload-box" for="photoInput">
+          <span>Upload a photo</span>
+          <small>JPG, PNG, or WebP. Processing stays in this browser.</small>
+          <input id="photoInput" type="file" accept="image/*">
+        </label>
+        <div class="canvas-panel">
+          <canvas id="previewCanvas" width="640" height="420" aria-label="Photo effect preview"></canvas>
+          <div class="effect-controls">
+            <button type="button" data-effect="oil" class="active">Oil</button>
+            <button type="button" data-effect="sketch">Sketch</button>
+            <button type="button" data-effect="watercolor">Watercolor</button>
+            <button type="button" data-effect="pop">Pop Art</button>
+            <label class="print-size-control" for="printSize"><span>Print size</span><select id="printSize"><option value="original">Original image size</option><option value="4x6">4 x 6 in - 300 DPI</option><option value="8x10" selected>8 x 10 in - 300 DPI</option><option value="11x14">11 x 14 in - 300 DPI</option><option value="16x20">16 x 20 in - 240 DPI</option></select></label><button type="button" id="downloadArt" class="download-art-button">Download print image</button><button type="button" id="saveArt" class="save-art-button">Save to app folder</button>
+          </div>
+          <div class="adjustment-panel" aria-label="Effect adjustment controls">
+            <label class="adjustment-control" for="effectStrength"><span>Effect strength</span><input id="effectStrength" type="range" min="0" max="100" value="80"><output id="effectStrengthValue" for="effectStrength">80%</output></label>
+            <label class="adjustment-control" for="brightnessControl"><span>Brightness</span><input id="brightnessControl" type="range" min="-50" max="50" value="0"><output id="brightnessValue" for="brightnessControl">0</output></label>
+            <label class="adjustment-control" for="contrastControl"><span>Contrast</span><input id="contrastControl" type="range" min="-50" max="50" value="10"><output id="contrastValue" for="contrastControl">10</output></label>
+            <label class="adjustment-control" for="saturationControl"><span>Saturation</span><input id="saturationControl" type="range" min="-50" max="80" value="15"><output id="saturationValue" for="saturationControl">15</output></label>
+            <button type="button" id="resetAdjustments" class="reset-adjustments">Reset</button>
+          </div>
+          <div class="ai-panel" aria-label="Local AI generation controls">
+            <div class="ai-panel-title"><strong>Local AI</strong><span id="aiStatus">Checking local AI server...</span></div>
+            <label class="ai-control" for="aiStylePrompt"><span>AI style prompt</span><textarea id="aiStylePrompt" rows="3">Transform this photo into a high quality portrait artwork, keep the same person and composition, detailed brush texture, clean background, print ready</textarea></label>
+            <div class="ai-settings">
+              <label class="ai-control" for="aiDenoise"><span>AI change level</span><input id="aiDenoise" type="range" min="20" max="85" value="55"><output id="aiDenoiseValue" for="aiDenoise">55%</output></label>
+              <label class="ai-control" for="aiSteps"><span>Quality steps</span><input id="aiSteps" type="range" min="8" max="35" value="18"><output id="aiStepsValue" for="aiSteps">18</output></label>
+              <button type="button" id="generateAiArt" class="ai-generate-button">Generate with local AI</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="saved-section" id="saved">
+      <div class="section-heading">
+        <h2>Saved Images</h2>
+        <p>Older images saved inside this local app folder.</p>
+      </div>
+      <div class="saved-toolbar">
+        <button type="button" id="refreshSaved" class="secondary-button">Refresh saved images</button>
+        <span id="savedCount">No saved images loaded yet.</span>
+      </div>
+      <div class="saved-grid" id="savedGrid" aria-live="polite"></div>
+    </section>
+    <section class="faq" id="faq">
+      <div class="section-heading">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Does it customize the art based on my photo?</summary>
+          <p>Yes. The local demo applies the selected visual treatment to the image you choose so composition and subject remain recognizable.</p>
+        </details>
+        <details>
+          <summary>Does it work with group and non-portrait photos?</summary>
+          <p>It accepts common image types, including portraits, group photos, pets, buildings, and scenery.</p>
+        </details>
+        <details id="privacy">
+          <summary>How does this local version handle my data?</summary>
+          <p>The photo stays in your browser session. This local page does not upload the selected image to a server.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a class="brand footer-brand" href="#top"><span class="brand-mark">P</span><span>PortraitArt</span></a>
+      <p>Built locally for XAMPP.</p>
+    </div>
+    <div class="footer-columns">
+      <div><strong>Art styles</strong><a href="#styles">Cartoon</a><a href="#styles">Illustration</a><a href="#styles">Painting</a></div>
+      <div><strong>Photo types</strong><a href="#start">Portrait</a><a href="#start">Family</a><a href="#start">Pet</a></div>
+      <div><strong>Help</strong><a href="#saved">Saved</a><a href="#faq">FAQ</a><a href="#privacy">Privacy</a></div>
+    </div>
+  </footer>
+
+  <script src="/portraitart/assets/portraitart-local.js?v=20260723-saveux"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

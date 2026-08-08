@@ -1,0 +1,6 @@
+saved-images/*
+!saved-images/.gitkeep
+*.codex-backup-*
+codex-backup-*/
+.DS_Store
+Thumbs.db
