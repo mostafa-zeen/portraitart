@@ -63,7 +63,7 @@
   const aiSteps = document.getElementById('aiSteps');
   const aiStepsValue = document.getElementById('aiStepsValue');
   const generateAiArt = document.getElementById('generateAiArt');
-  const sampleSrc = '/portraitart/sample_portrait.jpg';
+  const sampleSrc = 'sample_portrait.jpg';
   let image = new Image();
   let currentEffect = 'oil';
   let selectedStyle = 'Oil Painting';
@@ -351,7 +351,7 @@
     if (!savedGrid || !savedCount) return;
     savedCount.textContent = 'Loading saved images...';
     try {
-      const response = await fetch('/portraitart/list-images.php', { cache: 'no-store' });
+      const response = await fetch('list-images.php', { cache: 'no-store' });
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.error || 'Could not load saved images');
       renderSavedImages(result.images || []);
@@ -369,7 +369,7 @@
     aiStatus.textContent = 'Checking local AI server...';
     aiStatus.className = 'checking';
     try {
-      const response = await fetch('/portraitart/ai-status.php', { cache: 'no-store' });
+      const response = await fetch('ai-status.php', { cache: 'no-store' });
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.error || 'Local AI is not running');
       aiStatus.textContent = 'Ready on 127.0.0.1:7860';
@@ -396,7 +396,7 @@
     setMessage('Sending image to local AI. This can take several minutes on CPU.');
     try {
       const promptBase = aiStylePrompt ? aiStylePrompt.value.trim() : '';
-      const response = await fetch('/portraitart/ai-generate.php', {
+      const response = await fetch('ai-generate.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -419,7 +419,7 @@
   function loadImage(src, message){
     image = new Image();
     image.onload = () => { applyEffect(); setMessage(message); };
-    image.onerror = () => setMessage('Could not load the local image. Check /portraitart/sample_portrait.jpg.');
+    image.onerror = () => setMessage('Could not load the local image. Check sample_portrait.jpg.');
     image.src = src;
   }
 
@@ -472,7 +472,7 @@
     setTimeout(async () => {
       try {
         if (!renderArtwork(exportCanvas, false)) throw new Error('Could not render the image');
-        const response = await fetch('/portraitart/save-image.php', {
+        const response = await fetch('save-image.php', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -562,14 +562,4 @@
   setCategory('Popular');
   loadImage(sampleSrc, 'Sample photo loaded locally. Click any style to see the effect change.');
 })();
-
-
-
-
-
-
-
-
-
-
 
